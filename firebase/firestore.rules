@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Users Collection rules
+    match /users/{userId} {
+      // Users can only read their own profile & wallet balance.
+      // Writes are strictly forbidden (only backend/daemon can modify balance).
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+    
+    // 2. Bets Collection rules
+    match /bets/{betId} {
+      // Users can query and read their own bet history.
+      // Direct client writes are forbidden because bets must be placed via secure Callable Functions.
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+    
+    // 3. Game Rounds History rules
+    match /game_rounds/{roundId} {
+      // Anyone logged in can read the historical results of the game.
+      // No client is allowed to write or delete historical results.
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    
+    // 4. Current Game State singleton
+    match /game_state/current {
+      // Anyone logged in can read the current timer and period details.
+      // No client can write or update the active game state.
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    
+  }
+}

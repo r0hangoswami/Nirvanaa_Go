@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirvanaa Go - Premium Colour Trading</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- ==================== SCREEN 1: AUTHENTICATION SCREEN ==================== -->
+    <div class="screen active" id="authScreen">
+      <div class="auth-header">
+        <div class="auth-logo">N</div>
+        <h2>Nirvanaa Go</h2>
+        <p class="branding-subtitle">THE NEXT EVOLUTION OF COLOUR TRADING</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tabAuthLogin">Login</button>
+        <button class="auth-tab-btn" id="tabAuthRegister">Register (OTP)</button>
+      </div>
+
+      <div class="auth-body">
+        <!-- Login Form -->
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label for="loginPhone">Phone Number</label>
+            <input type="tel" id="loginPhone" placeholder="Enter 10-digit phone number" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="auth-submit-btn">Enter Portal</button>
+        </form>
+
+        <!-- Register Form with OTP Verification -->
+        <form class="auth-form hidden" id="registerForm">
+          <div class="form-group">
+            <label for="registerPhone">Phone Number</label>
+            <div class="input-with-action">
+              <input type="tel" id="registerPhone" placeholder="Enter 10-digit phone number">
+              <button type="button" class="action-btn" id="sendOtpBtn">Send OTP</button>
+            </div>
+          </div>
+          
+          <!-- OTP Verification Input Area -->
+          <div class="form-group hidden" id="otpGroup">
+            <label>Enter 4-Digit Verification OTP</label>
+            <div class="otp-inputs-row">
+              <input type="text" maxlength="1" class="otp-input-field" id="otpDigit1">
+              <input type="text" maxlength="1" class="otp-input-field" id="otpDigit2">
+              <input type="text" maxlength="1" class="otp-input-field" id="otpDigit3">
+              <input type="text" maxlength="1" class="otp-input-field" id="otpDigit4">
+            </div>
+            <span class="otp-info-text">Simulated code will be shown in a toast.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Create Password</label>
+            <input type="password" id="registerPassword" placeholder="Minimum 6 characters">
+          </div>
+          
+          <button type="submit" class="auth-submit-btn disabled" id="registerSubmitBtn" disabled>Verify & Register</button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ==================== SCREEN 2: GAMEPLAY SCREEN ==================== -->
+    <div class="screen" id="gameScreen">
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="back-btn" id="logoutBtn" title="Logout">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+          <div class="brand-title-group">
+            <h1 class="brand-title">Nirvanaa Go</h1>
+            <span class="brand-badge">1 MINUTE ACTIVE</span>
+          </div>
+        </div>
+        
+        <div class="header-right-actions">
+          <button class="admin-panel-toggle-btn" id="openAdminBtn" title="Admin Control Room">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          
+          <div class="wallet-display">
+            <span class="wallet-label">Balance</span>
+            <div class="wallet-row">
+              <span class="wallet-value" id="walletBalance">₹1000.00</span>
+              <div class="wallet-action-buttons">
+                <button class="wallet-act-btn recharge" id="goToRechargeBtn" title="Deposit Money">
+                  <span>+</span>
+                </button>
+                <button class="wallet-act-btn withdraw" id="goToWithdrawBtn" title="Withdraw to Bank">
+                  <span>-</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Game Board -->
+      <main class="game-board">
+        
+        <!-- Timer & Active Period Section -->
+        <section class="timer-section">
+          <div class="period-info">
+            <span class="game-mode-name">ACTIVE PERIOD</span>
+            <span class="period-number" id="currentPeriodId">202606111001</span>
+            <button class="how-to-play-btn" id="howToPlayBtn">Rules & Multipliers</button>
+          </div>
+          
+          <div class="last-result-display">
+            <div class="spinning-ball-container">
+              <div class="ball-outer" id="lastWinningBall">
+                <div class="ball-inner">
+                  <span class="ball-number" id="lastWinningNumber">6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="countdown-display">
+            <span class="countdown-label">Closing in...</span>
+            <div class="timer-digits" id="timerDigits">00:45</div>
+            <span class="next-period-label">Next Period: <span id="nextPeriodLabel">202606111002</span></span>
+          </div>
+        </section>
+
+        <!-- Lock Bet Notification Overlay -->
+        <div class="lock-overlay" id="lockOverlay">
+          <div class="lock-card">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <h3>Bets Closed</h3>
+            <p>Processing payouts. Get ready for the next round!</p>
+          </div>
+        </div>
+
+        <!-- Colors Betting Panel -->
+        <section class="betting-panel color-panel" id="colorPanel">
+          <button class="bet-btn-color green-btn" data-target="green">
+            <span>GREEN</span>
+          </button>
+          <button class="bet-btn-color violet-btn" data-target="violet">
+            <span>VIOLET</span>
+          </button>
+          <button class="bet-btn-color red-btn" data-target="red">
+            <span>RED</span>
+          </button>
+        </section>
+
+        <!-- Numbers Betting Grid -->
+        <section class="betting-panel number-panel" id="numberPanel">
+          <div class="panel-title">Choose Number (9x Payout)</div>
+          <div class="numbers-grid">
+            <button class="number-ball ball-split-0" data-target="0">
+              <span class="ball-number-text">0</span>
+            </button>
+            <button class="number-ball ball-green" data-target="1">
+              <span class="ball-number-text">1</span>
+            </button>
+            <button class="number-ball ball-red" data-target="2">
+              <span class="ball-number-text">2</span>
+            </button>
+            <button class="number-ball ball-green" data-target="3">
+              <span class="ball-number-text">3</span>
+            </button>
+            <button class="number-ball ball-red" data-target="4">
+              <span class="ball-number-text">4</span>
+            </button>
+            <button class="number-ball ball-split-5" data-target="5">
+              <span class="ball-number-text">5</span>
+            </button>
+            <button class="number-ball ball-red" data-target="6">
+              <span class="ball-number-text">6</span>
+            </button>
+            <button class="number-ball ball-green" data-target="7">
+              <span class="ball-number-text">7</span>
+            </button>
+            <button class="number-ball ball-red" data-target="8">
+              <span class="ball-number-text">8</span>
+            </button>
+            <button class="number-ball ball-green" data-target="9">
+              <span class="ball-number-text">9</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- History and Logs Panel -->
+        <section class="history-panel">
+          <div class="history-tabs">
+            <button class="history-tab-btn active" id="btnGameHistory">Result History</button>
+            <button class="history-tab-btn" id="btnMyBets">My Session Bets</button>
+          </div>
+          
+          <div class="tab-content" id="gameHistoryContent">
+            <div class="table-container">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Period ID</th>
+                    <th style="text-align: right;">Outcome</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <!-- Appended dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content hidden" id="myBetsContent">
+            <div class="bets-list" id="myBetsList">
+              <div class="empty-state">No bets placed in this session.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+
+    <!-- ==================== SCREEN 3: RECHARGE PORTAL (UPI) ==================== -->
+    <div class="screen" id="rechargeScreen">
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="back-btn" id="backToGameBtn1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <h1>Recharge Account</h1>
+        </div>
+      </header>
+
+      <div class="recharge-body">
+        <!-- Step 1: Input Amount & UPI App Selector -->
+        <div class="recharge-step" id="rechargeStep1">
+          <div class="section-card">
+            <div class="card-label">Enter Recharge Amount</div>
+            <div class="recharge-presets">
+              <button class="preset-chip" data-amount="100">₹100</button>
+              <button class="preset-chip active" data-amount="500">₹500</button>
+              <button class="preset-chip" data-amount="1000">₹1000</button>
+              <button class="preset-chip" data-amount="5000">₹5000</button>
+            </div>
+            <div class="custom-amount-wrapper">
+              <span class="currency-symbol">₹</span>
+              <input type="number" id="rechargeAmountInput" class="custom-amount-input" value="500" min="50" max="50000">
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="card-label">Select UPI Method</div>
+            <div class="upi-methods">
+              <div class="upi-method-card active" data-method="gpay">
+                <div class="upi-icon gpay">G</div>
+                <span>Google Pay</span>
+              </div>
+              <div class="upi-method-card" data-method="phonepe">
+                <div class="upi-icon phonepe">P</div>
+                <span>PhonePe</span>
+              </div>
+              <div class="upi-method-card" data-method="paytm">
+                <div class="upi-icon paytm">Py</div>
+                <span>Paytm</span>
+              </div>
+              <div class="upi-method-card" data-method="bhim">
+                <div class="upi-icon bhim">B</div>
+                <span>BHIM UPI</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="confirm-bet-btn" id="generateUpiBtn">Generate UPI Payment Request</button>
+        </div>
+
+        <!-- Step 2: Pay via QR Code or Deep Link -->
+        <div class="recharge-step hidden" id="rechargeStep2">
+          <div class="section-card qr-card">
+            <div class="qr-title">Scan Code to Pay</div>
+            <div class="qr-wrapper">
+              <div class="mock-qr-code">
+                <div class="qr-corner top-left"></div>
+                <div class="qr-corner top-right"></div>
+                <div class="qr-corner bottom-left"></div>
+                <div class="qr-pixel center-block"></div>
+              </div>
+            </div>
+            <div class="recharge-amount-badge">Pay ₹<span id="displayPayAmount">500.00</span></div>
+            <div class="upi-details">
+              <span>UPI ID: <strong>nirvanaa.pay@bhim</strong></span>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="card-label">Alternative Options</div>
+            <a href="#" class="deep-link-btn" id="upiDeepLink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              Open Active UPI App Directly
+            </a>
+          </div>
+
+          <div class="payment-simulation-row">
+            <button class="confirm-bet-btn" id="simulatePaymentSuccessBtn" style="background: var(--green-solid); box-shadow: var(--green-shadow); color: white;">
+              Simulate Successful Payment
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== SCREEN 4: WITHDRAW MONEY SCREEN ==================== -->
+    <div class="screen" id="withdrawScreen">
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="back-btn" id="backToGameBtn2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <h1>Withdraw Money</h1>
+        </div>
+      </header>
+
+      <div class="recharge-body">
+        <form class="auth-form" id="withdrawForm">
+          <div class="section-card">
+            <div class="card-label">Recipient Bank Details</div>
+            
+            <div class="form-group">
+              <label for="withdrawBankName">Bank Name</label>
+              <input type="text" id="withdrawBankName" placeholder="e.g. State Bank of India" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="withdrawAccountNum">Account Number</label>
+              <input type="password" id="withdrawAccountNum" placeholder="Enter full account number" required>
+            </div>
+
+            <div class="form-group">
+              <label for="withdrawIfsc">IFSC Code</label>
+              <input type="text" id="withdrawIfsc" placeholder="e.g. SBIN0001234" required style="text-transform: uppercase;">
+            </div>
+
+            <div class="form-group">
+              <label for="withdrawHolderName">Account Holder Name</label>
+              <input type="text" id="withdrawHolderName" placeholder="Name as per bank passbook" required>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="card-label">Withdrawal Value</div>
+            
+            <div class="custom-amount-wrapper">
+              <span class="currency-symbol">₹</span>
+              <input type="number" id="withdrawAmountInput" class="custom-amount-input" placeholder="Min ₹200" min="200" max="100000" required>
+            </div>
+            <span class="otp-info-text">Maximum single transaction limit: ₹100,000.00</span>
+          </div>
+
+          <button type="submit" class="auth-submit-btn" style="background: var(--teal-accent); box-shadow: var(--teal-shadow);">
+            Confirm Withdrawal Request
+          </button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ==================== SCREEN 5: ADMIN CONTROL PANEL ==================== -->
+    <div class="screen" id="adminScreen">
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="back-btn" id="backToGameBtn3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <div class="brand-title-group">
+            <h1 class="brand-title">Admin Dashboard</h1>
+            <span class="brand-badge" style="background: #dc2626; color: white;">SYSTEM OVERLORD</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" id="tabAdminControl">Game Control</button>
+        <button class="admin-tab-btn" id="tabAdminBets">Live Bets</button>
+        <button class="admin-tab-btn" id="tabAdminLedger">Transactions</button>
+      </div>
+
+      <div class="recharge-body">
+        
+        <!-- Tab 1: Game Control (Rig Result) -->
+        <div class="admin-sub-step" id="adminStepControl">
+          <div class="section-card">
+            <div class="card-label">Result Control Room</div>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+              Override the random outcome for the upcoming round. Click a ball below to force that number as the winner when the timer resolves.
+            </p>
+            
+            <div class="override-status-bar" id="overrideStatusBar">
+              Current override state: <strong style="color: var(--teal-accent);">RANDOM LOGIC (AUTO)</strong>
+            </div>
+
+            <div class="numbers-grid" style="margin-top: 10px;">
+              <!-- Clicking updates active rig code -->
+              <button class="number-ball ball-split-0 admin-rig-btn" data-number="0"><span class="ball-number-text">0</span></button>
+              <button class="number-ball ball-green admin-rig-btn" data-number="1"><span class="ball-number-text">1</span></button>
+              <button class="number-ball ball-red admin-rig-btn" data-number="2"><span class="ball-number-text">2</span></button>
+              <button class="number-ball ball-green admin-rig-btn" data-number="3"><span class="ball-number-text">3</span></button>
+              <button class="number-ball ball-red admin-rig-btn" data-number="4"><span class="ball-number-text">4</span></button>
+              <button class="number-ball ball-split-5" data-number="5"><span class="ball-number-text">5</span></button>
+              <button class="number-ball ball-red admin-rig-btn" data-number="6"><span class="ball-number-text">6</span></button>
+              <button class="number-ball ball-green admin-rig-btn" data-number="7"><span class="ball-number-text">7</span></button>
+              <button class="number-ball ball-red admin-rig-btn" data-number="8"><span class="ball-number-text">8</span></button>
+              <button class="number-ball ball-green admin-rig-btn" data-number="9"><span class="ball-number-text">9</span></button>
+            </div>
+            
+            <button class="how-to-play-btn" id="clearOverrideBtn" style="background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; width: 100%; padding: 12px; margin-top: 10px;">
+              Reset to Automated Random Mode
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Live Bets Monitor -->
+        <div class="admin-sub-step hidden" id="adminStepBets">
+          <div class="section-card">
+            <div class="card-label">Active Session Bets Monitor</div>
+            <div class="bets-list" id="adminBetsList">
+              <!-- Rendered dynamically -->
+              <div class="empty-state">No active bets placed in the current session.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Transactions Ledger (Deposits & Withdrawals) -->
+        <div class="admin-sub-step hidden" id="adminStepLedger">
+          <div class="section-card">
+            <div class="card-label">Ledger Overview</div>
+            <div class="bets-list" id="adminLedgerList">
+              <!-- Rendered dynamically -->
+              <div class="empty-state">No transaction logs available.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ==================== SHEET MODALS & OVERLAYS ==================== -->
+    <!-- Bet Sheet Overlay Modal -->
+    <div class="bet-sheet-overlay" id="betSheetOverlay">
+      <div class="bet-sheet">
+        <div class="bet-sheet-header">
+          <div class="sheet-title-group">
+            <span class="sheet-title">Bet on <span id="sheetBetTargetName">RED</span></span>
+            <span class="sheet-multiplier" id="sheetPayoutMultiplier">2x Payout</span>
+          </div>
+          <button class="close-sheet-btn" id="closeSheetBtn">&times;</button>
+        </div>
+        <div class="bet-sheet-body">
+          <div class="input-label">Select Bet Amount</div>
+          <div class="amount-presets">
+            <button class="preset-btn" data-value="10">₹10</button>
+            <button class="preset-btn" data-value="100">₹100</button>
+            <button class="preset-btn active" data-value="500">₹500</button>
+            <button class="preset-btn" data-value="1000">₹1000</button>
+            <button class="preset-btn" data-value="5000">₹5000</button>
+          </div>
+          <div class="custom-amount-wrapper">
+            <span class="currency-symbol">₹</span>
+            <input type="number" id="customAmountInput" class="custom-amount-input" value="500" min="10" max="100000">
+          </div>
+          <div class="bet-summary">
+            <div class="summary-row">
+              <span>Total Contract Money:</span>
+              <span id="summaryTotalAmount" class="highlight">₹500.00</span>
+            </div>
+          </div>
+          <button class="confirm-bet-btn" id="confirmBetBtn">Confirm Bet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Result Celebration Modal -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+      <div class="celebration-card">
+        <div class="card-icon" id="celebrationIcon">🎉</div>
+        <h2 id="celebrationTitle">Congratulations!</h2>
+        <p id="celebrationMessage">You won ₹1000.00 from round 202606111001</p>
+        <button class="close-celebration-btn" id="closeCelebrationBtn">Awesome</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

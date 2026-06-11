@@ -1,0 +1,12 @@
+{
+  "name": "wingo-game-daemon",
+  "version": "1.0.0",
+  "description": "Continuous game loop daemon for WinGo colour trading game",
+  "main": "game-daemon.js",
+  "scripts": {
+    "start": "node game-daemon.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}
